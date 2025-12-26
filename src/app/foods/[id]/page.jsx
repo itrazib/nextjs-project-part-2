@@ -1,22 +1,36 @@
-import React from 'react';
-import { resolve } from 'styled-jsx/css';
+import React from "react";
+import { resolve } from "styled-jsx/css";
 
 export async function generateStaticParams() {
-  return [{ id: '52903' }, { id: '52840' }]
+  return [{ id: "52903" }, { id: "52840" }];
 }
 
-const getSignleFood = async(id) => {
-    const res = await fetch(` https://taxi-kitchen-api.vercel.app/api/v1/foods/${id}`)
-    const data = await res.json()
-    await new Promise((resolve) => setTimeout(resolve, 3000))
-    return data.details;
+const getSignleFood = async (id) => {
+  const res = await fetch(
+    ` https://taxi-kitchen-api.vercel.app/api/v1/foods/${id}`
+  );
+  const data = await res.json();
+  await new Promise((resolve) => setTimeout(resolve, 3000));
+  return data.details;
+};
+
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const res = await fetch(
+    ` https://taxi-kitchen-api.vercel.app/api/v1/foods/${id}`
+  );
+  const {details} = await res.json();
+
+  return {
+    title: details.title
+  }
 }
 
-const FoodDetails = async({params}) => {
-    const {id} = await params;
-    const food = await getSignleFood(id)
-    return (
-         <div className="max-w-5xl mx-auto p-6">
+const FoodDetails = async ({ params }) => {
+  const { id } = await params;
+  const food = await getSignleFood(id);
+  return (
+    <div className="max-w-5xl mx-auto p-6">
       <div className="grid md:grid-cols-2 gap-8">
         {/* Image */}
         <img
@@ -49,7 +63,7 @@ const FoodDetails = async({params}) => {
         </div>
       </div>
     </div>
-    );
+  );
 };
 
 export default FoodDetails;

@@ -1,4 +1,4 @@
-import { ReviewSkeleton } from "@/components/ReviewSkeleton";
+import { ReviewSkeleton } from "@/components/skeleton/ReviewSkeleton";
 import React from "react";
 
 const ReviewLoading = () => {

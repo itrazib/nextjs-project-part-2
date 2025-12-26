@@ -1,12 +1,18 @@
 import CardItems from "@/components/CardItems";
-import FoodCard from "@/components/FoodCard";
+import FoodCard from "@/components/cards/FoodCard";
 import InputSearch from "@/components/InputSearch";
 import React from "react";
 
+export const metadata = {
+  title: "All Foods",
+  description: "Best fastfood in tangail",
+};
+
 const getAllFoods = async (search) => {
   const res = await fetch(
-    `https://taxi-kitchen-api.vercel.app/api/v1/foods/random?search=${search}`,{
-        next:{revalidate: 10}
+    `https://taxi-kitchen-api.vercel.app/api/v1/foods/random?search=${search}`,
+    {
+      next: { revalidate: 10 },
     }
   );
   const data = await res.json();
@@ -14,9 +20,9 @@ const getAllFoods = async (search) => {
   return data.foods;
 };
 
-const Foods = async ({searchParams}) => {
-    const {search = ""}  = await searchParams;
-    console.log(search)
+const Foods = async ({ searchParams }) => {
+  const { search = "" } = await searchParams;
+  console.log(search);
   const foods = await getAllFoods(search);
   return (
     <div>
@@ -27,17 +33,18 @@ const Foods = async ({searchParams}) => {
       <div>
         <InputSearch></InputSearch>
       </div>
-         <div className="flex gap-5">
-            <div className="flex-1 grid my-5 grid-cols-3 gap-5">
+      <div className="flex gap-5">
+        <div className="flex-1 grid my-5 grid-cols-3 gap-5">
           {foods.map((food) => (
             <FoodCard key={food.id} food={food}></FoodCard>
           ))}
         </div>
         <div className="w-[250px] border-2 roundend-xl border-red-500 p-2">
-            <h1 className="text-3xl font-bold">Card Items</h1><hr />
-            <CardItems></CardItems>
+          <h1 className="text-3xl font-bold">Card Items</h1>
+          <hr />
+          <CardItems></CardItems>
         </div>
-         </div>
+      </div>
     </div>
   );
 };

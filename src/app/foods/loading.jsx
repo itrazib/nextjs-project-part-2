@@ -1,4 +1,4 @@
-import LoadingSkeleton from '@/components/LoadingSkeleton';
+import LoadingSkeleton from '@/components/skeleton/LoadingSkeleton';
 import React from 'react';
 
 const loading = () => {

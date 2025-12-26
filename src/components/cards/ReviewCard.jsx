@@ -23,11 +23,19 @@ export default function ReviewCard({ review, currentUserEmail }) {
       <div className="flex items-center gap-4">
         {/* Avatar */}
         <div className="relative w-14 h-14">
-          <img
+          {/* <img
             src={review.photo}
             alt={review.user}
             fill
             className="rounded-full object-cover ring-2 ring-orange-400"
+          /> */}
+          <Image
+          src={review.photo}
+            alt={review.user}
+            
+            className="rounded-full object-cover ring-2 ring-orange-400"
+            width={50}
+            height={50}
           />
         </div>
 
